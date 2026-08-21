@@ -67,6 +67,8 @@ define Device/tplink_tl-wdr7500-v3
 
 For ``01-leds`` duplicate the wdr6500 lines and replace any ``wdr6500`` to ``wdr7400``
 
-## Editing the ``.dts`` and ``02-networks``
+## Editing the ``.dts`` and ~~``02-networks``~~
 
-TBC
+For the ``.dts``:
+
+change the offset of the 5G caldata: from 2000 to 5000, as for why modifying only this much? -> bc the fw find and read ART at this offset and range,duh. Not like manually intergrate it.
