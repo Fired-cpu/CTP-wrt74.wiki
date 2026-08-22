@@ -1,6 +1,4 @@
-### Welcome to the CTP-wrt74 wiki!
-
-# So lah, want to know how i make this? ok bro.
+# Welcome to the CTP-wrt74 wiki!
 
 > I don't have the time for making this more beautifil ( add stuffs etc ) so go suffer in this text hell.
 
@@ -8,15 +6,30 @@
 
 ## SPEACIAL ATTENTION NEEDED!!
 
-For anyone might or not know, OpenWRT image builder use a specific gcc code (v25.12.1) that will only allow exact or a newer recent version of gcc compiler to be used. (Ex: gcc 13.3 requires gcc 13.3 or 14.1 ). Not too new or old, just arround that.
+**To compile OpenWRT image with (``make``), prepare a suitable Docker image or check if current gcc is compatible.** 
 
-Lucky if you are on that version of gcc, if not then use a docker image come with that gcc version.
+## To get the modify list: 
+**Note:** Each versions/devices has differnet target list. Just modify what was shown in the command result!
 
-## 1.Find the requirement for a new device ( on different version ):
+**Before this**, Please do set up the Building environment as instructed by OpenWRT Developer guide. [Anchored Portal](https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem)
 
-For that, please use linux or linux docker image, setup the build environment (check [this for Linux](https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem)) and clone the desired openwrt version repo using (--single-branch) or (checkout).
+## Get the repo:
 
-After that, we are ready to find the criteria for adding new device, run:
+First method ( clone branch ):
+
+```
+git clone -b sweetr74 --single-branch https://github.com/Fired-cpu/CTP-wrt74
+# -b: branch
+# --single-branch: clone only the specified (sweetr74) branch
+```
+Second method ( clone tag with ``checkout`` ):
+
+```
+git clone https://github.com/Fired-cpu/CTP-wrt74
+git tag # list all tags ( Q for exit )
+git checkout v25.12.1 #revert/ change the cloned to the specified tag.
+
+## Get list:
 ```
 grep -lri wdr6500 target/
 
@@ -31,10 +44,9 @@ target/linux/ath79/dts/qca9561_tplink_tl-wdr6500-v2.dts
 target/linux/ath79/generic/base-files/etc/board.d/02_network
 target/linux/ath79/generic/base-files/etc/board.d/01_leds
 ```
+## Modify:
 
-For the ``generic-tp-link.mk`` and ``01.leds``, just open and reuse the line created for WDR6500 - relplacing anything relevant to WDR6500 to WDR 7400
-
-``generic-tp-link.mk``:
+### 1.``generic-tp-link.mk``:
 
 ```
 
@@ -64,11 +76,13 @@ define Device/tplink_tl-wdr7500-v3
   $(Device/tplink-8mlzma)
 
 ```
+### 2.``01-leds``:
+ copy the wdr6500 profile and make it into wdr7400
 
-For ``01-leds`` duplicate the wdr6500 lines and replace any ``wdr6500`` to ``wdr7400``
-
-## Editing the ``.dts`` and ~~``02-networks``~~
+### 3.Editing the ``.dts`` and ~~``02-networks``~~
 
 For the ``.dts``:
 
 change the offset of the 5G caldata: from 2000 to 5000, as for why modifying only this much? -> bc the fw find and read ART at this offset and range,duh. Not like manually intergrate it.
+
+``02-networks`` only lists LED instruction for the LAN port (or the front LED idk)
